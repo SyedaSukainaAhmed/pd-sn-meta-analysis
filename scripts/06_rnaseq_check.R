@@ -1,7 +1,7 @@
 # 06_rnaseq_check.R
 # Independent RNA-seq check in GSE136666 (substantia nigra, 5 control vs 5 PD; each sample is a pool of 2 donors).
 # NOTE: reconstructed from the described methods; compare its output with the paper (165 significant genes,
-# 22,153 tested, Spearman rho 0.54 over 10,305 shared genes, 40/41 up and 362/382 down in the same direction).
+# 22,150 tested, Spearman rho 0.54 over 10,305 shared genes, 40/41 up and 361/382 down in the same direction).
 suppressPackageStartupMessages({ library(GEOquery); library(DESeq2); library(EnsDb.Hsapiens.v86); library(AnnotationDbi) })
 source("scripts/00_helpers.R")
 options(timeout = 1200)
@@ -25,7 +25,7 @@ counts <- counts[!is.na(sym), ]; rownames(counts) <- NULL
 sym <- sym[!is.na(sym)]
 counts <- rowsum(counts, sym)                                # sum duplicate symbols
 keep <- rowSums(counts >= 10) >= 3
-cat("Genes tested:", sum(keep), "\n")                        # expect 22153
+cat("Genes tested:", sum(keep), "\n")                        # expect 22150
 
 dds <- DESeqDataSetFromMatrix(counts[keep, ], data.frame(group = ph$group, row.names = colnames(counts)), ~ group)
 rs  <- as.data.frame(results(DESeq(dds), name = "group_PD_vs_Control"))
