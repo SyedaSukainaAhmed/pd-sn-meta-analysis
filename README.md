@@ -1,6 +1,6 @@
 # Parkinson's disease substantia nigra transcriptome meta-analysis
 Archived version: https://doi.org/10.5281/zenodo.24554168 
-Code, results tables and figures for the preprint "Reproducible substantia nigra changes in Parkinson's disease track dopaminergic marker expression across samples" (Ahmed SS, 2026; bioRxiv link to be added).
+Code, results tables and figures for the preprint "Reproducible substantia nigra changes in Parkinson's disease track dopaminergic marker expression across samples" (Ahmed SS, 2026; link to be added).
 
 ## Data
 Public GEO cohorts: GSE7621, GSE20163, GSE20292, GSE49036, GSE8397 (Affymetrix microarray) and GSE136666 (RNA-seq). Raw files are not included; script 01 and script 06 download them from GEO.
